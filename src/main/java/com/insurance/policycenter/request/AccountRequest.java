@@ -1,9 +1,16 @@
 package com.insurance.policycenter.request;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Email;
+
 public class AccountRequest {
 
+    @NotBlank
     private String firstName;
+    @NotBlank
     private String lastName;
+    @NotBlank
+    @Email
     private String email;
     private String phoneNumber;
     private String customerType;

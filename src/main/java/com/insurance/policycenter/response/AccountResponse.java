@@ -1,15 +1,21 @@
-
 package com.insurance.policycenter.response;
 
-public class AccountResponse {
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Email;
 
+public class AccountResponse {
+    
     private String accountId;
     private String accountNumber;
+    @NotBlank
     private String firstName;
+    @NotBlank
     private String lastName;
     private String customerType;
+    @Email
     private String email;
     private String phoneNumber;
+    private String status;
 
     // Getters
 
@@ -41,6 +47,10 @@ public class AccountResponse {
         return phoneNumber;
     }
 
+    public String getStatus() {
+        return status;
+    }
+
     // Setters
 
     public void setAccountId(String accountId) {
@@ -69,5 +79,9 @@ public class AccountResponse {
 
     public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 }
