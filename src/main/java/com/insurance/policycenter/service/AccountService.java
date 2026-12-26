@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import com.insurance.policycenter.request.AccountRequest;
 import com.insurance.policycenter.response.AccountResponse;
 import com.insurance.policycenter.exception.AccountNotFoundException;
+import com.insurance.policycenter.exception.DuplicateEmailException;
 
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicLong;
@@ -19,6 +20,17 @@ public class AccountService{
     public AccountResponse createAccount(AccountRequest accountRequest)
     {
         AccountResponse response = new AccountResponse();
+         boolean emailExists = accounts.values()
+                .stream()
+                .anyMatch(account ->
+                account.getEmail().equalsIgnoreCase(accountRequest.getEmail())
+                );
+
+        if (emailExists) {
+            throw new DuplicateEmailException(
+                "An account already exists with email: " + accountRequest.getEmail()
+            );
+        }
         response.setAccountId(UUID.randomUUID().toString());
         response.setAccountNumber(
             String.format("ACC-%06d", accountNumberSequence.incrementAndGet())
